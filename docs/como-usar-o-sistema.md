@@ -19,6 +19,12 @@
 
 A página principal apresenta WhatsApp em verde, YouTube em vermelho e Instagram em degradê. A tipografia usa fontes sem serifa disponíveis no próprio sistema do visitante, sem carregar uma fonte externa.
 
+O fundo é carvão suavizado, com verde escuro nos botões e dourado em pequenos detalhes.
+
+Os links têm efeitos sutis de interação; dispositivos configurados para reduzir movimento não exibem as animações adicionais.
+
+Ao abrir a página, os elementos aparecem em sequência e a foto e o WhatsApp recebem um brilho breve. Ao tocar em um canal, o botão oferece resposta visual antes de abrir o destino.
+
 ## Para comparar e escolher uma variação
 
 1. Inicie o servidor local com `node scripts/serve.mjs`.

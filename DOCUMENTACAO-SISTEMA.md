@@ -2,8 +2,8 @@
 
 | Item | Valor |
 |---|---|
-| Versão do sistema | 1.3.0 — Identidade dos canais |
-| Última atualização | 01/12/2026 — cores oficiais nos ícones e tipografia sem serifa na página principal |
+| Versão do sistema | 1.3.3 — Identidade dos canais |
+| Última atualização | 01/12/2026 — sequência de entrada e resposta ao toque refinadas |
 | Fonte oficial | Este arquivo |
 | Guia complementar | `docs/como-usar-o-sistema.md` |
 
@@ -32,6 +32,9 @@ Não existe JavaScript enviado ao navegador. Também não existem backend, banco
 | 1.1.0 | Variações de mercado | Galeria com três fronts alternativos: Editorial, Aurora e Impacto | `/variacoes/` |
 | 1.2.0 | Variações Avadesk | Propostas refeitas com cartão central, foto, identidade e botões: Mercado, Premium e Claro | `/variacoes/` |
 | 1.3.0 | Identidade dos canais | Ícones sociais nas cores de cada rede e tipografia sem serifa na página principal | `/` |
+| 1.3.1 | Identidade dos canais | Fundo carvão suavizado, botão principal verde escuro e dourado em detalhes | `/` |
+| 1.3.2 | Identidade dos canais | Entrada suave e efeitos de interação nos links, respeitando movimento reduzido | `/` |
+| 1.3.3 | Identidade dos canais | Sequência de abertura, brilho breve e resposta ao toque | `/` |
 
 ## 3. Mapa de telas e conexões
 
@@ -85,6 +88,12 @@ A página é pública e não exige login. Todo visitante pode visualizar e usar 
 | Rodapé | Feito por Avadesk | Abre o site da Avadesk | `index.html` |
 
 A página principal usa uma família sem serifa nativa do sistema, sem download de fonte externa. Os ícones mantêm seus desenhos SVG e usam verde no WhatsApp, vermelho no YouTube e degradê no Instagram.
+
+A paleta da página principal usa carvão e verde escuro, com dourado discreto em detalhes. O WhatsApp continua como ação principal.
+
+A página apresenta entrada suave e efeitos discretos ao interagir com os links. A preferência de movimento reduzido do dispositivo desativa esses efeitos adicionais.
+
+Na abertura, cartão, foto, identificação e links entram em sequência; a foto e o WhatsApp recebem brilho breve. Ao pressionar um link, ele muda suavemente de escala e cor.
 
 ### 6.2 Página não encontrada
 
