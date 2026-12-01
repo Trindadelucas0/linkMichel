@@ -1,0 +1,163 @@
+# Michel Investidor — Documentação do Sistema
+
+| Item | Valor |
+|---|---|
+| Versão do sistema | 1.3.0 — Identidade dos canais |
+| Última atualização | 01/12/2026 — cores oficiais nos ícones e tipografia sem serifa na página principal |
+| Fonte oficial | Este arquivo |
+| Guia complementar | `docs/como-usar-o-sistema.md` |
+
+## 1. Como usar este documento
+
+Este arquivo é a fonte oficial do comportamento da página. Antes de alterar textos, links, aparência, segurança ou publicação, confira a seção correspondente e atualize esta documentação na mesma entrega.
+
+## 2. Tecnologias utilizadas
+
+| Camada | Tecnologia | Função |
+|---|---|---|
+| Estrutura | HTML5 | Conteúdo e links públicos |
+| Aparência | CSS3 | Identidade visual, responsividade e animações |
+| Desenvolvimento local | Node.js, sem pacotes | Servidor HTTP para conferir a página antes da publicação |
+| Verificação | Node.js, sem pacotes | Confere links, arquivos, segurança, acessibilidade e imagens |
+| Hospedagem prevista | Cloudflare Pages | Publicação dos arquivos estáticos |
+| Imagens | WebP e JPG | Foto otimizada com formato de reserva |
+
+Não existe JavaScript enviado ao navegador. Também não existem backend, banco de dados, autenticação, formulário ou coleta de dados. O script `scripts/serve.mjs` é usado apenas para visualização local.
+
+### 2.1 Histórico de versões
+
+| Versão | Nome | Alteração | Rota |
+|---|---|---|---|
+| 1.0.0 | Links oficiais | Página inicial com WhatsApp, YouTube e Instagram, identidade preto e dourado e página 404 | `/` |
+| 1.1.0 | Variações de mercado | Galeria com três fronts alternativos: Editorial, Aurora e Impacto | `/variacoes/` |
+| 1.2.0 | Variações Avadesk | Propostas refeitas com cartão central, foto, identidade e botões: Mercado, Premium e Claro | `/variacoes/` |
+| 1.3.0 | Identidade dos canais | Ícones sociais nas cores de cada rede e tipografia sem serifa na página principal | `/` |
+
+## 3. Mapa de telas e conexões
+
+```text
+Página inicial (/)
+├── Entrar no grupo do WhatsApp → chat.whatsapp.com
+├── Acompanhar no YouTube → youtube.com/@Michel_Investidor
+├── Seguir no Instagram → instagram.com/michel_investidor
+└── Feito por Avadesk → avadesk.com.br
+
+Galeria de variações (/variacoes/)
+├── Mercado → /variacoes/mercado.html
+├── Premium → /variacoes/premium.html
+└── Claro → /variacoes/claro.html
+
+Cada variação → os mesmos destinos oficiais de WhatsApp, YouTube e Instagram
+
+Endereço inexistente → 404.html → Voltar para a página inicial
+```
+
+## 4. Papéis e acesso
+
+A página é pública e não exige login. Todo visitante pode visualizar e usar os links.
+
+## 5. Índice de rotas e onde olhar no código
+
+| Tela | Rota | Código |
+|---|---|---|
+| Links oficiais | `/` | `index.html`, `styles.css` |
+| Galeria de variações | `/variacoes/` | `variacoes/index.html`, `variacoes/variacoes.css` |
+| Proposta Mercado | `/variacoes/mercado.html` | `variacoes/mercado.html`, `variacoes/variacoes.css` |
+| Proposta Premium | `/variacoes/premium.html` | `variacoes/premium.html`, `variacoes/variacoes.css` |
+| Proposta Clara | `/variacoes/claro.html` | `variacoes/claro.html`, `variacoes/variacoes.css` |
+| Página não encontrada | rota inexistente | `404.html`, `styles.css` |
+| Segurança e cache | todas | `_headers` |
+| Servidor de desenvolvimento | somente ambiente local | `scripts/serve.mjs` |
+| Verificação automatizada | somente ambiente local | `scripts/check.mjs` |
+
+## 6. Telas e fluxos
+
+### 6.1 Links oficiais
+
+| Seção | Elemento | Como funciona | Onde olhar no código |
+|---|---|---|---|
+| Identidade | Foto de Michel Trindade | Exibe WebP quando suportado e JPG como alternativa | `index.html`, `assets/` |
+| Identidade | Michel Investidor | Nome principal da página | `index.html` |
+| Identidade | @michel_investidor | Abre o Instagram oficial em nova aba | `index.html` |
+| Canais | Entrar no grupo do WhatsApp | Abre o convite do grupo informado pelo cliente | `index.html` |
+| Canais | Acompanhar no YouTube | Abre o canal oficial | `index.html` |
+| Canais | Seguir no Instagram | Abre o perfil oficial | `index.html` |
+| Rodapé | Feito por Avadesk | Abre o site da Avadesk | `index.html` |
+
+A página principal usa uma família sem serifa nativa do sistema, sem download de fonte externa. Os ícones mantêm seus desenhos SVG e usam verde no WhatsApp, vermelho no YouTube e degradê no Instagram.
+
+### 6.2 Página não encontrada
+
+Quando um endereço inexistente for acessado, a página apresenta uma mensagem clara e um link para voltar aos links oficiais.
+
+### 6.3 Variações visuais
+
+| Direção | Linguagem visual | Relação com o mercado |
+|---|---|---|
+| Mercado | Preto, verde e fundo quadriculado | Leitura profissional e ligação discreta com o mercado financeiro |
+| Premium | Preto, dourado e acabamento sóbrio | Aproveita a moldura dourada da foto e reforça autoridade |
+| Claro | Marfim, verde e cartão iluminado | Leitura leve, confiável e próxima das referências claras |
+
+As três direções adotam a mesma estrutura das referências fornecidas: cartão central estreito, imagem em destaque, identificação curta, ações empilhadas e assinatura discreta.
+
+A galeria existe para comparação. Nenhuma variação substitui a página principal até o cliente escolher uma direção.
+
+## 7. Regras de negócio
+
+1. O WhatsApp é apresentado como grupo, pois o destino é um convite de grupo e não uma conversa individual.
+2. WhatsApp é a ação principal; YouTube e Instagram são ações secundárias.
+3. Links externos abrem em nova aba com `noopener noreferrer`.
+4. A foto deve preservar a arte completa, sem recorte destrutivo.
+5. A página não coleta, grava ou envia dados do visitante.
+6. As variações devem preservar os mesmos três destinos oficiais da página principal.
+7. Os elementos de bolsa são conceituais e não exibem cotação, recomendação ou dado financeiro em tempo real.
+8. As rotas de variação usam `noindex` enquanto forem propostas de escolha.
+
+## 8. Como usar o sistema
+
+1. Acesse a página publicada.
+2. Escolha **Entrar no grupo do WhatsApp**, **Acompanhar no YouTube** ou **Seguir no Instagram**.
+3. O destino escolhido será aberto em nova aba ou no aplicativo correspondente, conforme o dispositivo.
+
+Para manutenção e publicação, consulte `docs/como-usar-o-sistema.md` e `README.md`.
+
+Para comparar os fronts, acesse `/variacoes/` e abra cada proposta. A escolha não altera `/` automaticamente.
+
+## 9. Checklist de validação
+
+- Conferir a página em 320, 375, 768 e 1280 pixels.
+- Confirmar ausência de rolagem horizontal.
+- Testar os três links oficiais e o link da Avadesk.
+- Navegar pelos links usando Tab e verificar foco visível.
+- Verificar a foto em WebP e a alternativa JPG.
+- Verificar a preferência de movimento reduzido.
+- Confirmar o funcionamento de `/` e da página 404 em servidor HTTP.
+- Executar `node scripts/check.mjs` sem falhas.
+- Conferir Mercado, Premium e Claro em 320, 375, 768 e 1280 pixels.
+- Confirmar que todas as propostas mantêm WhatsApp, YouTube e Instagram corretos.
+
+## 10. Segurança
+
+- O projeto não contém segredos nem dados privados.
+- A política de segurança bloqueia scripts, formulários, frames, conexões e objetos não usados.
+- O site envia headers contra interpretação incorreta de conteúdo, enquadramento por terceiros e vazamento excessivo de referência.
+- Links externos usam isolamento de contexto.
+- HTTPS será fornecido pelo ambiente de produção do Cloudflare.
+
+## 11. Deploy e ambiente
+
+Não existem variáveis de ambiente.
+
+No Cloudflare Pages, usar:
+
+| Configuração | Valor |
+|---|---|
+| Branch | `main` |
+| Comando de build | `exit 0` |
+| Diretório de saída | `.` |
+
+O domínio final ainda não está definido. Depois da publicação, substituir as imagens sociais relativas por URLs absolutas do domínio final caso a plataforma de compartilhamento utilizada exija esse formato.
+
+## 12. Ao atualizar este documento
+
+Atualize a data da capa, o histórico de versões, a ficha da tela afetada, as regras e o guia sempre que o comportamento visível, os links ou a publicação mudarem.
