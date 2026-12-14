@@ -3,9 +3,10 @@
 ## Para o visitante
 
 1. Abra o endereço público de Michel Investidor.
-2. Use **Entrar no grupo do WhatsApp** para abrir o convite da comunidade.
-3. Use **Acompanhar no YouTube** para acessar o canal.
-4. Use **Seguir no Instagram** para acessar o perfil.
+2. Use **Confira este curso na Hotmart!** para abrir a página do curso de consultoria individual.
+3. Use **Entrar no grupo do WhatsApp** para abrir o convite da comunidade.
+4. Use **Acompanhar no YouTube** para acessar o canal.
+5. Use **Seguir no Instagram** para acessar o perfil.
 
 ## Para atualizar um link
 
@@ -17,7 +18,7 @@
 
 ## Identidade visual
 
-A página principal apresenta WhatsApp em verde, YouTube em vermelho e Instagram em degradê. A tipografia usa fontes sem serifa disponíveis no próprio sistema do visitante, sem carregar uma fonte externa.
+A página principal apresenta o card da Hotmart com ícone em imagem, WhatsApp em verde, YouTube em vermelho e Instagram em degradê. A tipografia usa fontes sem serifa disponíveis no próprio sistema do visitante, sem carregar uma fonte externa.
 
 O fundo é carvão suavizado, com verde escuro nos botões e dourado em pequenos detalhes.
 
@@ -40,6 +41,8 @@ As propostas seguem a estrutura das páginas de referência da Avadesk: cartão 
 2. Substitua `assets/michel-investidor.webp` e `assets/michel-investidor.jpg`.
 3. Mantenha a mesma proporção nos dois arquivos.
 4. Atualize `width`, `height` e o texto alternativo em `index.html` se a imagem mudar de dimensões ou conteúdo.
+
+O ícone do card da Hotmart fica em `assets/curso-hotmart.jpg`. Para trocá-lo, substitua esse arquivo mantendo o formato JPG e uma imagem quadrada.
 
 ## Para publicar no Cloudflare Pages
 
