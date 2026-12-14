@@ -2,8 +2,8 @@
 
 | Item | Valor |
 |---|---|
-| Versão do sistema | 1.3.3 — Identidade dos canais |
-| Última atualização | 01/12/2026 — sequência de entrada e resposta ao toque refinadas |
+| Versão do sistema | 1.4.0 — Card da Hotmart |
+| Última atualização | 14/12/2026 — card do curso na Hotmart acima do WhatsApp |
 | Fonte oficial | Este arquivo |
 | Guia complementar | `docs/como-usar-o-sistema.md` |
 
@@ -20,7 +20,7 @@ Este arquivo é a fonte oficial do comportamento da página. Antes de alterar te
 | Desenvolvimento local | Node.js, sem pacotes | Servidor HTTP para conferir a página antes da publicação |
 | Verificação | Node.js, sem pacotes | Confere links, arquivos, segurança, acessibilidade e imagens |
 | Hospedagem prevista | Cloudflare Pages | Publicação dos arquivos estáticos |
-| Imagens | WebP e JPG | Foto otimizada com formato de reserva |
+| Imagens | WebP e JPG | Foto otimizada com formato de reserva e ícone do curso em JPG |
 
 Não existe JavaScript enviado ao navegador. Também não existem backend, banco de dados, autenticação, formulário ou coleta de dados. O script `scripts/serve.mjs` é usado apenas para visualização local.
 
@@ -35,11 +35,13 @@ Não existe JavaScript enviado ao navegador. Também não existem backend, banco
 | 1.3.1 | Identidade dos canais | Fundo carvão suavizado, botão principal verde escuro e dourado em detalhes | `/` |
 | 1.3.2 | Identidade dos canais | Entrada suave e efeitos de interação nos links, respeitando movimento reduzido | `/` |
 | 1.3.3 | Identidade dos canais | Sequência de abertura, brilho breve e resposta ao toque | `/` |
+| 1.4.0 | Card da Hotmart | Card do curso de consultoria individual acima do WhatsApp, com ícone em imagem | `/` |
 
 ## 3. Mapa de telas e conexões
 
 ```text
 Página inicial (/)
+├── Confira este curso na Hotmart! → hotmart.com/.../consultoria-individual-michel-trindade
 ├── Entrar no grupo do WhatsApp → chat.whatsapp.com
 ├── Acompanhar no YouTube → youtube.com/@Michel_Investidor
 ├── Seguir no Instagram → instagram.com/michel_investidor
@@ -82,14 +84,15 @@ A página é pública e não exige login. Todo visitante pode visualizar e usar 
 | Identidade | Foto de Michel Trindade | Exibe WebP quando suportado e JPG como alternativa | `index.html`, `assets/` |
 | Identidade | Michel Investidor | Nome principal da página | `index.html` |
 | Identidade | @michel_investidor | Abre o Instagram oficial em nova aba | `index.html` |
+| Canais | Confira este curso na Hotmart! | Abre a página do curso de consultoria individual, com ícone em imagem | `index.html`, `assets/curso-hotmart.jpg` |
 | Canais | Entrar no grupo do WhatsApp | Abre o convite do grupo informado pelo cliente | `index.html` |
 | Canais | Acompanhar no YouTube | Abre o canal oficial | `index.html` |
 | Canais | Seguir no Instagram | Abre o perfil oficial | `index.html` |
 | Rodapé | Feito por Avadesk | Abre o site da Avadesk | `index.html` |
 
-A página principal usa uma família sem serifa nativa do sistema, sem download de fonte externa. Os ícones mantêm seus desenhos SVG e usam verde no WhatsApp, vermelho no YouTube e degradê no Instagram.
+A página principal usa uma família sem serifa nativa do sistema, sem download de fonte externa. Os ícones mantêm seus desenhos SVG e usam verde no WhatsApp, vermelho no YouTube e degradê no Instagram. O card da Hotmart usa a imagem enviada pelo cliente como ícone circular.
 
-A paleta da página principal usa carvão e verde escuro, com dourado discreto em detalhes. O WhatsApp continua como ação principal.
+A paleta da página principal usa carvão e verde escuro, com dourado discreto em detalhes. O WhatsApp continua como ação principal, agoralogo abaixo do card do curso.
 
 A página apresenta entrada suave e efeitos discretos ao interagir com os links. A preferência de movimento reduzido do dispositivo desativa esses efeitos adicionais.
 
@@ -113,19 +116,20 @@ A galeria existe para comparação. Nenhuma variação substitui a página princ
 
 ## 7. Regras de negócio
 
-1. O WhatsApp é apresentado como grupo, pois o destino é um convite de grupo e não uma conversa individual.
-2. WhatsApp é a ação principal; YouTube e Instagram são ações secundárias.
-3. Links externos abrem em nova aba com `noopener noreferrer`.
-4. A foto deve preservar a arte completa, sem recorte destrutivo.
-5. A página não coleta, grava ou envia dados do visitante.
-6. As variações devem preservar os mesmos três destinos oficiais da página principal.
-7. Os elementos de bolsa são conceituais e não exibem cotação, recomendação ou dado financeiro em tempo real.
-8. As rotas de variação usam `noindex` enquanto forem propostas de escolha.
+1. O card da Hotmart aparece acima do WhatsApp e abre o curso de consultoria individual em nova aba.
+2. O WhatsApp é apresentado como grupo, pois o destino é um convite de grupo e não uma conversa individual.
+3. WhatsApp é a ação principal; YouTube e Instagram são ações secundárias.
+4. Links externos abrem em nova aba com `noopener noreferrer`.
+5. A foto deve preservar a arte completa, sem recorte destrutivo.
+6. A página não coleta, grava ou envia dados do visitante.
+7. As variações devem preservar os destinos oficiais da página principal.
+8. Os elementos de bolsa são conceituais e não exibem cotação, recomendação ou dado financeiro em tempo real.
+9. As rotas de variação usam `noindex` enquanto forem propostas de escolha.
 
 ## 8. Como usar o sistema
 
 1. Acesse a página publicada.
-2. Escolha **Entrar no grupo do WhatsApp**, **Acompanhar no YouTube** ou **Seguir no Instagram**.
+2. Escolha **Confira este curso na Hotmart!**, **Entrar no grupo do WhatsApp**, **Acompanhar no YouTube** ou **Seguir no Instagram**.
 3. O destino escolhido será aberto em nova aba ou no aplicativo correspondente, conforme o dispositivo.
 
 Para manutenção e publicação, consulte `docs/como-usar-o-sistema.md` e `README.md`.
@@ -136,14 +140,15 @@ Para comparar os fronts, acesse `/variacoes/` e abra cada proposta. A escolha n�
 
 - Conferir a página em 320, 375, 768 e 1280 pixels.
 - Confirmar ausência de rolagem horizontal.
-- Testar os três links oficiais e o link da Avadesk.
+- Testar os quatro links externos e o link da Avadesk.
+- Confirmar que o card da Hotmart vem antes do WhatsApp e abre o curso correto.
 - Navegar pelos links usando Tab e verificar foco visível.
 - Verificar a foto em WebP e a alternativa JPG.
+- Verificar o ícone do curso em `assets/curso-hotmart.jpg`.
 - Verificar a preferência de movimento reduzido.
 - Confirmar o funcionamento de `/` e da página 404 em servidor HTTP.
 - Executar `node scripts/check.mjs` sem falhas.
 - Conferir Mercado, Premium e Claro em 320, 375, 768 e 1280 pixels.
-- Confirmar que todas as propostas mantêm WhatsApp, YouTube e Instagram corretos.
 
 ## 10. Segurança
 
